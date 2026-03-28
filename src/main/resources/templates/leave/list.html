@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Leave</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Leave Management</h2>
+
+<a href="/leave/form" class="btn primary">Apply Leave</a>
+
+<div class="card">
+<table>
+<tr>
+    <th>Employee</th>
+    <th>From</th>
+    <th>To</th>
+    <th>Reason</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="l : ${list}">
+    <td th:text="${l.employee.name}"></td>
+    <td th:text="${l.fromDate}"></td>
+    <td th:text="${l.toDate}"></td>
+    <td th:text="${l.reason}"></td>
+    <td th:text="${l.status}"></td>
+
+    <td>
+        <form action="/leave/approve" method="post">
+            <input type="hidden" name="id" th:value="${l.id}">
+            <button class="btn success" th:if="${l.status == 'Pending'}">Approve</button>
+        </form>
+
+        <form action="/leave/reject" method="post">
+            <input type="hidden" name="id" th:value="${l.id}">
+            <button class="btn danger" th:if="${l.status == 'Pending'}">Reject</button>
+        </form>
+    </td>
+</tr>
+
+</table>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Payroll List</h2>
+
+<a href="/payroll/form">Add Salary</a><br/><br/>
+
+<table border="1">
+<tr>
+    <th>Employee</th>
+    <th>Basic</th>
+    <th>HRA</th>
+    <th>Deductions</th>
+    <th>Net Salary</th>
+</tr>
+
+<tr th:each="p : ${list}">
+    <td th:text="${p.employee != null ? p.employee.name : 'No Employee'}"></td>
+    <td th:text="${p.basic}"></td>
+    <td th:text="${p.hra}"></td>
+    <td th:text="${p.deductions}"></td>
+    <td th:text="${p.netSalary}"></td>
+</tr>
+
+</table>
+
+</body>
+</html>

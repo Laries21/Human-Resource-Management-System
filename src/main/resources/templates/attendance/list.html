@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Attendance</title>
+</head>
+<body>
+
+<h2>Attendance</h2>
+
+<a href="/">Back to Dashboard</a><br/><br/>
+
+<h3>Mark Attendance</h3>
+
+<p style="color:red;" th:text="${error}"></p>
+
+<form action="/attendance/save" method="post">
+    Employee ID: <input type="number" name="employee.id" required/><br/><br/>
+    <button type="submit">Clock In</button>
+</form>
+
+<br/>
+
+<table border="1">
+<tr>
+    <th>Employee</th>
+    <th>Clock In</th>
+    <th>Clock Out</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="a : ${list}">
+    
+    <td th:text="${a.employee != null ? a.employee.name : 'No Employee'}"></td>
+    <td th:text="${a.clockIn}"></td>
+    <td th:text="${a.clockOut}"></td>
+
+    
+    <td>
+        <form action="/attendance/clockout" method="post">
+            <input type="hidden" name="id" th:value="${a.id}"/>
+            <button type="submit"
+                    th:if="${a.clockOut == null}">
+                Clock Out
+            </button>
+        </form>
+    </td>
+
+</tr>
+
+</table>
+
+</body>
+</html>
